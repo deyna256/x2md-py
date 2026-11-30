@@ -1,0 +1,44 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: GitHub release tag to publish
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  pypi:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: pypi
+      url: https://pypi.org/p/x2md
+    permissions:
+      contents: read
+      attestations: read
+      id-token: write
+    steps:
+      - name: Download and verify the release distributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist --pattern '*.whl' --pattern '*.tar.gz'
+          shopt -s nullglob
+          wheels=(dist/x2md-"${TAG#v}"-*.whl)
+          assets=(dist/*)
+          test "${#wheels[@]}" -eq 3
+          test "${#assets[@]}" -eq 4
+          test -f "dist/x2md-${TAG#v}.tar.gz"
+          for asset in "${assets[@]}"; do
+            gh attestation verify "$asset" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          done
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        with:
+          skip-existing: true

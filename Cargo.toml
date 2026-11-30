@@ -1,0 +1,19 @@
+[package]
+name = "x2md-python"
+version = "0.1.0"
+edition = "2024"
+description = "Python bindings for the x2md document converter"
+repository = "https://github.com/deyna256/x2md-py"
+license = "MIT"
+publish = false
+include = ["/src/**", "/python/**", "/tests/**", "/README.md", "/pyproject.toml", "/LICENSE", "/licenses/**", "/CHANGELOG.md", "/Cargo.lock"]
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
+x2md-core = { package = "x2md", version = "0.1.0" }
+ouroboros = "0.18"
+scoped-tls-hkt = "0.1.5"

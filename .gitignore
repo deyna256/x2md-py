@@ -1,0 +1,7 @@
+/target/
+/.venv/
+/dist/
+__pycache__/
+/.local/
+/.ruff_cache/
+/.coverage
