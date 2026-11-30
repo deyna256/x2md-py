@@ -1,0 +1,1 @@
+Recognize scanned DjVu pages with x2md 0.1.2. Auto preserves embedded text, Off stays text-only, and Force recognizes visible content. OCR requires DjVuLibre, Tesseract and the requested language data.

@@ -32,7 +32,9 @@ position. The caller flushes the output. An error can leave partial output.
 
 `Ocr()` defaults to `OcrMode.Auto` and the handler's default languages.
 For example, `Ocr(OcrMode.Force, [Language.Russian, Language.English])` requests
-PDF recognition in Russian and English. See the [PDF backend requirements](https://github.com/deyna256/x2md#pdf).
+PDF or DjVu recognition in Russian and English. See the
+[PDF](https://github.com/deyna256/x2md#pdf) and
+[DjVu](https://github.com/deyna256/x2md#djvu) runtime requirements.
 
 A chunk includes `markdown`, `page`, `backends` and `warnings`. A report includes
 `source_format`, `backends` and `warnings`. Each `ConversionWarning` has a code,
