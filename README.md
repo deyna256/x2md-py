@@ -24,8 +24,9 @@ for chunk in iter_markdown(b"plain text", FileFormat.Txt):
 ```
 
 The caller chooses the input format and owns the output. Use `convert_to` or
-`iter_markdown` to consume output incrementally. For PDF dependencies and OCR
-language data see the [backend guide](https://github.com/deyna256/x2md#pdf).
+`iter_markdown` to consume output incrementally. For runtime dependencies and OCR
+language data, see the [PDF](https://github.com/deyna256/x2md#pdf) and
+[DjVu](https://github.com/deyna256/x2md#djvu) guides.
 
 ## Documentation
 

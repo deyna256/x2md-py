@@ -2585,9 +2585,9 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "x2md"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f973493bb1a065a757a6282b9d8d1ff7360e23082796423be1cd4e9cb470e75e"
+checksum = "d6f1decf9d0d9d84383eaa270604f6bba491e08e86346a9291e2ad990e9d7f46"
 dependencies = [
  "cap-fs-ext",
  "cap-std",
@@ -2595,6 +2595,7 @@ dependencies = [
  "djvu-rs",
  "encoding_rs",
  "htmd",
+ "image",
  "mt-mathml",
  "mt-omml",
  "mt-tex",
@@ -2612,7 +2613,7 @@ dependencies = [
 
 [[package]]
 name = "x2md-python"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "ouroboros",
  "pyo3",
